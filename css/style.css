@@ -1,4 +1,6 @@
-* { box-sizing: border-box; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -13,7 +15,9 @@ body {
   padding: 16px;
 }
 
-h1 { text-align: center; }
+h1 {
+  text-align: center;
+}
 
 #todo-form {
   display: flex;
@@ -22,11 +26,18 @@ h1 { text-align: center; }
 
 #todo-input {
   flex: 1;
-  min-width: 0;          /* sideways scroll আটকায় */
+  min-width: 0; 
   padding: 10px;
   font-size: 1rem;
   border: 1px solid #999;
   border-radius: 6px;
+}
+
+#todo-input:focus-visible,
+button:focus-visible,
+.todo-item input[type="checkbox"]:focus-visible {
+  outline: 2px solid #2f6fed;
+  outline-offset: 2px;
 }
 
 button {
@@ -37,15 +48,38 @@ button {
   background: #2f6fed;
   color: #fff;
   cursor: pointer;
+  transition: background-color 0.15s ease;
 }
 
-.form-message { color: #c0392b; min-height: 1.2em; margin: 6px 0; }
-.count { font-weight: bold; }
+button:hover {
+  background: #1f5bd8;
+}
 
-.status { text-align: center; color: #555; }
-.status-error { color: #c0392b; font-weight: bold; }
+.form-message {
+  color: #c0392b;
+  min-height: 1.2em;
+  margin: 6px 0;
+}
 
-.todo-list { list-style: none; padding: 0; margin: 0; }
+.count {
+  font-weight: bold;
+}
+
+.status {
+  text-align: center;
+  color: #555;
+}
+
+.status-error {
+  color: #c0392b;
+  font-weight: bold;
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
 
 .todo-item {
   display: flex;
@@ -56,24 +90,45 @@ button {
   margin-bottom: 8px;
   border-radius: 6px;
   border: 1px solid #ddd;
+  transition: background-color 0.15s ease;
+}
+
+.todo-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
 .todo-title {
   flex: 1;
-  overflow-wrap: anywhere; /* লম্বা লেখা ভেঙে যাবে */
+  overflow-wrap: anywhere; 
 }
 
-.todo-item.completed { background: #e8f5e9; }
+.todo-item.completed {
+  background: #e8f5e9;
+}
+
 .todo-item.completed .todo-title {
   text-decoration: line-through;
   color: #777;
 }
 
-.delete-btn { background: #d9534f; padding: 6px 10px; font-size: 0.9rem; }
+.delete-btn {
+  background: #d9534f;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+}
+
+.delete-btn:hover {
+  background: #c9302c;
+}
 
 .visually-hidden {
   position: absolute;
-  width: 1px; height: 1px;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

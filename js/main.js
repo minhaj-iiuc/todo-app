@@ -1,18 +1,20 @@
 import { fetchTodos } from "./api.js";
 import {
-  showLoading, showError, renderTodos, updateCount,
-  showFormMessage, clearForm, bindAddForm, bindListClick
+  showLoading,
+  showError,
+  renderTodos,
+  updateCount,
+  showFormMessage,
+  clearForm,
+  bindAddForm,
+  bindListClick
 } from "./ui.js";
 
 let todos = [];
 
 function render() {
   renderTodos(todos);
-  if (todos.length > 0) {
-    updateCount(todos);
-  } else {
-    updateCount([]); // 0 of 0
-  }
+  updateCount(todos);
 }
 
 async function loadTodos() {
@@ -36,7 +38,7 @@ function addTodo(rawTitle) {
 
   todos.unshift({
     id: Date.now(),
-    title: title,
+    title,
     completed: false
   });
 
@@ -45,7 +47,7 @@ function addTodo(rawTitle) {
 }
 
 function toggleTodo(id) {
-  const todo = todos.find(function (t) { return t.id === id; });
+  const todo = todos.find((t) => t.id === id);
   if (todo) {
     todo.completed = !todo.completed;
     render();
@@ -53,7 +55,7 @@ function toggleTodo(id) {
 }
 
 function deleteTodo(id) {
-  todos = todos.filter(function (t) { return t.id !== id; });
+  todos = todos.filter((t) => t.id !== id);
   render();
 }
 
