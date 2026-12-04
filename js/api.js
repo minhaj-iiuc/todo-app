@@ -7,5 +7,5 @@ export async function fetchTodos(limit = 10) {
     throw new Error(`Request failed with status ${response.status}`);
   }
 
-  return response.json(); // [{ userId, id, title, completed }, ...]
+  return response.json(); 
 }

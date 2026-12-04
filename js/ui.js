@@ -5,7 +5,6 @@ const list = document.getElementById("todo-list");
 const statusEl = document.getElementById("status");
 const countEl = document.getElementById("count");
 
-// ---------- States ----------
 export function showLoading() {
   list.innerHTML = "";
   countEl.textContent = "";
@@ -25,7 +24,6 @@ function showEmpty() {
   statusEl.className = "status";
 }
 
-// ---------- Rendering ----------
 export function renderTodos(todos) {
   list.innerHTML = "";
 
@@ -53,7 +51,7 @@ export function renderTodos(todos) {
 
     const title = document.createElement("span");
     title.className = "todo-title";
-    title.textContent = todo.title; // textContent = XSS safe
+    title.textContent = todo.title; 
 
     const delBtn = document.createElement("button");
     delBtn.type = "button";
@@ -85,7 +83,7 @@ export function clearForm() {
   input.focus();
 }
 
-// ---------- Event binding ----------
+
 export function bindAddForm(handler) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
