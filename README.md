@@ -12,11 +12,3 @@ A to-do app built with HTML, CSS, and plain JavaScript (ES modules). It loads ta
 - `js/ui.js` – builds and updates the HTML (list, count, loading/error/empty messages).
 - `js/main.js` – holds the data, handles add/complete/delete, and connects `api.js` with `ui.js`.
 
-## How to Run
-
-Since this project uses ES modules (`type="module"`), run it using a local server instead of opening `index.html` directly:
-
-1. Clone the repository:
-   ```bash
-   git clone [https://github.com/minhaj-iiuc/todo-app.git](https://github.com/minhaj-iiuc/todo-app.git)
-   cd todo-app
